@@ -197,29 +197,29 @@ score_matrix = [
 # >
     [ 1],
 # ^
-    [ 0,  1],
+    [ 0,  0],
 # <
     [-1,  0,  0],
 # v
-    [ 0,  0,  0,  1],
+    [ 0,  0,  0,  0],
 # █
     [ 2,  1, -1,  1,  1],
 # ╚
-    [-1,  0,  0,  0,  0,  0], 
+    [-1,  0,  2,  0,  0,  0], 
 # ╝
     [-1,  0,  0,  0,  0,  0,  0],
 # ╗
     [-1,  0,  0,  0,  0,  0,  0,  0],
 # ╔
-    [-1,  0,  0,  0,  0,  0,  0,  0,  0],
+    [-1,  0,  2,  0,  0,  0,  0,  0,  0],
 # ▐
     [ 1,  0, -1,  0,  1,  0, -1, -1,  0,  1],
 # ▀
-    [ 1,  1, -1,  0,  1,  2,  0,  0,  0,  0,  1],
+    [ 1,  1, -1,  0,  1,  1,  0,  0,  0,  0,  1],
 # ▌
     [-1,  0,  0,  0,  0,  0,  0,  0,  0, -1,  0,  0],
 # ▄
-    [ 1,  0, -1,  1,  1,  0,  0,  0,  2,  0,  1,  0,  1],
+    [ 1,  0, -1,  1,  1,  0,  0,  0,  1,  0,  1,  0,  1],
 # x
     [-1,  0,  1,  0, -1, -1,  1,  1, -1, -1,  0,  1,  0,  0],
 ]
@@ -241,7 +241,7 @@ def block_to_score_matrix_row(block: Optional[OrientedBlock], vertical: bool = F
         return offset
     if block.block.name.startswith("square"):
         return 4
-    if block.block.name.startswith("corner"):
+    if block.block.name.startswith("quarter"):
         return 5 + offset
     if block.block.name.startswith("stair"):
         return 9 + offset
@@ -255,8 +255,10 @@ def block_to_score_matrix_column(block: Optional[OrientedBlock], vertical: bool 
         return offset
     if block.block.name.startswith("square"):
         return 4
-    if block.block.name.startswith("corner"):
-        return 5 + offset
+    if block.block.name.startswith("quarter"):
+        # quarter blocks need a different reflection (swap 0<->1, 2<->3)
+        rotated = block.orientation if not vertical else (block.orientation + 1) % 4
+        return 5 + (rotated ^ 1)
     if block.block.name.startswith("stair"):
         return 9 + offset 
     return 13
